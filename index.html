@@ -280,6 +280,186 @@
             font-size: 0.95rem;
         }
 
+        /* Плавающая «чеплашка» справа по центру */
+        .kd-float-pill {
+            position: fixed;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 999;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+            transition: transform 0.18s ease, border-color 0.18s ease, background 0.2s ease;
+        }
+
+        .kd-float-pill:hover {
+            transform: translateY(-50%) translateX(-3px);
+            border-color: var(--accent);
+            background: var(--bg-card);
+        }
+
+        .kd-float-lamp {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        /* Блок мини-игры */
+        .kd-game-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.25s ease;
+        }
+
+        .kd-game-card.is-targeted {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft), 0 16px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .kd-game-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .kd-hud {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .kd-hud-box {
+            min-width: 78px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .kd-hud-box span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .kd-hud-box strong {
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+
+        .kd-canvas-wrap {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--bg-main);
+        }
+
+        #kdSignalCanvas {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .kd-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(15, 17, 21, 0.82);
+            backdrop-filter: blur(4px);
+            text-align: center;
+        }
+
+        .kd-overlay.is-hidden {
+            display: none;
+        }
+
+        .kd-overlay-inner {
+            max-width: 440px;
+        }
+
+        .kd-overlay-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .kd-overlay-text {
+            margin-bottom: 16px;
+            font-size: 0.92rem;
+            color: #d1d5db;
+        }
+
+        .kd-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .kd-btn {
+            cursor: pointer;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            font-family: inherit;
+            color: #ffffff;
+            transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
+        }
+
+        .kd-btn:active {
+            transform: scale(0.98);
+        }
+
+        .kd-btn-go {
+            background: var(--accent);
+        }
+
+        .kd-btn-go:hover {
+            background: var(--accent-hover);
+        }
+
+        .kd-btn-stop {
+            background: #da373c;
+        }
+
+        .kd-btn-stop:hover {
+            background: #b92b30;
+        }
+
+        .kd-btn-muted {
+            background: var(--bg-secondary);
+            border-color: var(--border);
+            color: var(--text-main);
+        }
+
+        .kd-btn-muted:hover {
+            border-color: var(--accent);
+        }
+
         /* Правила */
         .rules-list {
             display: flex;
@@ -387,6 +567,11 @@
             .hero {
                 padding: 55px 0 45px;
             }
+            .kd-float-pill {
+                right: 8px;
+                padding: 8px 11px;
+                font-size: 0.78rem;
+            }
         }
     </style>
 </head>
@@ -401,6 +586,7 @@
 
             <nav class="nav-links">
                 <a href="#about">О сервере</a>
+                <a href="#game">Мини-игра</a>
                 <a href="#rules">Правила</a>
                 <a href="#team">Команда</a>
             </nav>
@@ -418,14 +604,14 @@
                 <span class="server-tag">ZDSimulator • RTrainSim • Разработки</span>
                 <h1>Косячники днищеее</h1>
                 <p>
-                    Дружелюбное железнодорожное сообщество и игровой Discord-сервер. 
+                    Дружелюбное железнодорожное сообщество и игровой Discord-сервер.
                     Совместные поездки, собственные дополнения для симуляторов, помощь новичкам и ламповое общение без токсичности.
                 </p>
                 <div class="hero-actions">
-                    <!-- https://discord.gg/Wgw4Dszxxk -->
-                    <a href="https://discord.gg/https://discord.gg/Wgw4Dszxxk" target="_blank" rel="noopener" class="btn-primary">
+                    <a href="https://discord.gg/Wgw4Dszxxk" target="_blank" rel="noopener" class="btn-primary">
                         Войти на сервер в Discord
                     </a>
+                    <a href="#game" class="btn-secondary">Мини-игра</a>
                     <a href="#rules" class="btn-secondary">Читать правила</a>
                 </div>
             </div>
@@ -462,6 +648,47 @@
                         <span class="card-icon">🎮</span>
                         <h3>Другие игры и общение</h3>
                         <p>Не зацикливаемся только на рельсах — собираемся в другие игры и просто общаемся в тёплой компании.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Интерактивная мини-игра -->
+        <section id="game">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Сигнал и путь</h2>
+                    <p>Небольшой ж/д интерактив прямо на странице: следи за светофором и не пролети на красный</p>
+                </div>
+
+                <div class="kd-game-card" id="kdGameCard">
+                    <div class="kd-game-header">
+                        <span class="server-tag" style="margin-bottom: 0;">КОСЯЧНИКИ • ИНТЕРАКТИВ</span>
+                        <div class="kd-hud">
+                            <div class="kd-hud-box"><span>Очки</span><strong id="kdScore">0</strong></div>
+                            <div class="kd-hud-box"><span>Рекорд</span><strong id="kdBest">0</strong></div>
+                            <div class="kd-hud-box"><span>Жизни</span><strong id="kdLives">3</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="kd-canvas-wrap">
+                        <canvas id="kdSignalCanvas" width="840" height="270"></canvas>
+                        <div class="kd-overlay" id="kdOverlay">
+                            <div class="kd-overlay-inner">
+                                <div class="kd-overlay-title" id="kdOverlayTitle">СИГНАЛ И ПУТЬ</div>
+                                <p class="kd-overlay-text" id="kdOverlayText">
+                                    На <b>зелёном / жёлтом</b> держи ход (<b>Space / W / Ход</b>).<br>
+                                    На <b>красном</b> сбрасывай скорость (<b>S / Down / Тормоз</b>).
+                                </p>
+                                <button type="button" id="kdStartBtn" class="kd-btn kd-btn-go">Поехали</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kd-actions">
+                        <button type="button" id="kdGasBtn" class="kd-btn kd-btn-go">Ход (Space / W)</button>
+                        <button type="button" id="kdBrakeBtn" class="kd-btn kd-btn-stop">Тормоз (S / Down)</button>
+                        <button type="button" id="kdSoundBtn" class="kd-btn kd-btn-muted">Звук: ВКЛ</button>
                     </div>
                 </div>
             </div>
@@ -533,6 +760,12 @@
         </div>
     </footer>
 
+    <!-- Чеплашка справа по центру -->
+    <a href="#game" class="kd-float-pill" id="kdFloatPill" aria-label="Перейти к мини-игре Сигнал и путь">
+        <span class="kd-float-lamp"></span>
+        <span>Мини-игра</span>
+    </a>
+
     <script>
         function toggleTheme() {
             const html = document.documentElement;
@@ -547,6 +780,279 @@
                 btn.textContent = '🎨 Тема: Тёмный Discord';
             }
         }
+
+        (() => {
+            const pill = document.getElementById("kdFloatPill");
+            const section = document.getElementById("game");
+            const card = document.getElementById("kdGameCard");
+            const canvas = document.getElementById("kdSignalCanvas");
+            const ctx = canvas ? canvas.getContext("2d") : null;
+
+            const scoreEl = document.getElementById("kdScore");
+            const bestEl = document.getElementById("kdBest");
+            const livesEl = document.getElementById("kdLives");
+            const overlay = document.getElementById("kdOverlay");
+            const overlayTitle = document.getElementById("kdOverlayTitle");
+            const overlayText = document.getElementById("kdOverlayText");
+            const startBtn = document.getElementById("kdStartBtn");
+            const gasBtn = document.getElementById("kdGasBtn");
+            const brakeBtn = document.getElementById("kdBrakeBtn");
+            const soundBtn = document.getElementById("kdSoundBtn");
+
+            if (!canvas || !ctx) return;
+
+            if (pill && section && card) {
+                pill.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    section.scrollIntoView({ behavior: "smooth", block: "center" });
+                    card.classList.add("is-targeted");
+                    setTimeout(() => card.classList.remove("is-targeted"), 1100);
+                });
+            }
+
+            const STORAGE_KEY = "kd_main_signal_best_v1";
+            let best = Number(localStorage.getItem(STORAGE_KEY) || 0);
+            bestEl.textContent = String(best);
+
+            let soundOn = true;
+            let audioCtx = null;
+            function playTone(freq, dur = 0.08, type = "sine") {
+                if (!soundOn) return;
+                try {
+                    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = type;
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + dur);
+                } catch (_) {}
+            }
+
+            let active = false;
+            let score = 0;
+            let lives = 3;
+            let speed = 0;
+            let holdingGas = false;
+            let holdingBrake = false;
+            let aspect = "green";
+            let aspectLeft = 0;
+            let wheelPos = 0;
+            let lastTs = 0;
+            let cooldown = 0;
+
+            const STATES = ["green", "yellow", "red"];
+
+            function switchAspect() {
+                const pool = STATES.filter((s) => s !== aspect);
+                aspect = pool[Math.floor(Math.random() * pool.length)];
+                aspectLeft = aspect === "red" ? 2.1 + Math.random() * 1.1 : 1.9 + Math.random() * 1.4;
+                playTone(aspect === "green" ? 660 : aspect === "yellow" ? 480 : 300, 0.09, "triangle");
+            }
+
+            function resetGame() {
+                score = 0;
+                lives = 3;
+                speed = 0.35;
+                aspect = "green";
+                aspectLeft = 2.4;
+                cooldown = 0;
+                active = true;
+                scoreEl.textContent = "0";
+                livesEl.textContent = "3";
+                overlay.classList.add("is-hidden");
+                playTone(740, 0.1, "sine");
+            }
+
+            function finishGame() {
+                active = false;
+                playTone(180, 0.25, "sawtooth");
+                if (Math.floor(score) > best) {
+                    best = Math.floor(score);
+                    localStorage.setItem(STORAGE_KEY, String(best));
+                    bestEl.textContent = String(best);
+                }
+                overlayTitle.textContent = "ЗАЕЗД ОКОНЧЕН";
+                overlayText.innerHTML = `Счёт: <b>${Math.floor(score)}</b> • Рекорд: <b>${best}</b>.<br>Жми кнопку ниже, чтобы стартовать заново.`;
+                startBtn.textContent = "Сыграть ещё раз";
+                overlay.classList.remove("is-hidden");
+            }
+
+            function hitPenalty(msg) {
+                if (cooldown > 0 || !active) return;
+                lives -= 1;
+                cooldown = 1.1;
+                livesEl.textContent = String(Math.max(0, lives));
+                playTone(210, 0.16, "sawtooth");
+                overlayTitle.textContent = msg;
+                if (lives <= 0) finishGame();
+            }
+
+            function step(dt) {
+                if (!active) {
+                    wheelPos = (wheelPos + 55 * dt) % 48;
+                    return;
+                }
+
+                if (cooldown > 0) cooldown -= dt;
+
+                if (holdingGas && !holdingBrake) {
+                    speed = Math.min(1, speed + 0.92 * dt);
+                } else if (holdingBrake) {
+                    speed = Math.max(0, speed - 1.5 * dt);
+                } else {
+                    speed = Math.max(0, speed - 0.35 * dt);
+                }
+
+                aspectLeft -= dt;
+                if (aspectLeft <= 0) switchAspect();
+
+                if (aspect === "red" && speed > 0.14) {
+                    hitPenalty("ПРОЕЗД НА КРАСНЫЙ!");
+                } else if (aspect === "green" && speed < 0.2 && score > 3) {
+                    score = Math.max(0, score - 5 * dt);
+                }
+
+                if (active) {
+                    score += speed * (18 + Math.min(24, score * 0.08)) * dt;
+                    scoreEl.textContent = String(Math.floor(score));
+                    if (Math.floor(score) > best) {
+                        best = Math.floor(score);
+                        bestEl.textContent = String(best);
+                    }
+                }
+
+                wheelPos = (wheelPos + (40 + speed * 320) * dt) % 48;
+            }
+
+            function getAccentColor() {
+                return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#5865f2";
+            }
+
+            function render() {
+                const w = canvas.width;
+                const h = canvas.height;
+                const railY = 198;
+                const accent = getAccentColor();
+
+                ctx.clearRect(0, 0, w, h);
+
+                const sky = ctx.createLinearGradient(0, 0, 0, railY);
+                sky.addColorStop(0, "#141821");
+                sky.addColorStop(1, "#1e2430");
+                ctx.fillStyle = sky;
+                ctx.fillRect(0, 0, w, railY);
+
+                ctx.fillStyle = "#181a1f";
+                ctx.fillRect(0, railY, w, h - railY);
+
+                ctx.fillStyle = "#3b2f27";
+                for (let x = -wheelPos; x < w + 48; x += 48) {
+                    ctx.fillRect(x, railY + 6, 18, 20);
+                }
+                ctx.fillStyle = "#9ca3af";
+                ctx.fillRect(0, railY + 2, w, 4);
+                ctx.fillRect(0, railY + 22, w, 4);
+
+                const sigX = w - 115;
+                const sigTop = 44;
+                ctx.fillStyle = "#374151";
+                ctx.fillRect(sigX + 12, sigTop + 86, 8, railY - (sigTop + 86) + 4);
+                ctx.fillStyle = "#111317";
+                ctx.strokeStyle = "#4b5563";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(sigX, sigTop, 32, 88, 8);
+                ctx.fill();
+                ctx.stroke();
+
+                const bulbs = [
+                    { id: "red", y: sigTop + 16, col: "#ef4444" },
+                    { id: "yellow", y: sigTop + 44, col: "#f59e0b" },
+                    { id: "green", y: sigTop + 72, col: "#22c55e" }
+                ];
+                for (const b of bulbs) {
+                    const lit = aspect === b.id;
+                    ctx.beginPath();
+                    ctx.arc(sigX + 16, b.y, 9, 0, Math.PI * 2);
+                    ctx.fillStyle = lit ? b.col : "#262a33";
+                    ctx.fill();
+                    if (lit) {
+                        ctx.shadowColor = b.col;
+                        ctx.shadowBlur = 16;
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+                    }
+                }
+
+                const locoX = 95;
+                const locoY = railY - 50;
+                ctx.fillStyle = cooldown > 0 ? "#dc2626" : accent;
+                ctx.beginPath();
+                ctx.roundRect(locoX, locoY, 106, 50, 10);
+                ctx.fill();
+
+                ctx.fillStyle = "#dbeafe";
+                ctx.fillRect(locoX + 66, locoY + 10, 26, 17);
+
+                ctx.fillStyle = "#d1d5db";
+                for (const wx of [locoX + 24, locoX + 53, locoX + 82]) {
+                    ctx.beginPath();
+                    ctx.arc(wx, railY + 2, 9, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.fillStyle = "#e5e7eb";
+                ctx.font = "bold 13px sans-serif";
+                ctx.fillText(`СКОРОСТЬ: ${Math.round(speed * 100)} км/ч`, 20, 26);
+            }
+
+            function frame(ts) {
+                if (!lastTs) lastTs = ts;
+                const dt = Math.min(0.05, (ts - lastTs) / 1000);
+                lastTs = ts;
+                step(dt);
+                render();
+                requestAnimationFrame(frame);
+            }
+
+            startBtn.addEventListener("click", resetGame);
+
+            soundBtn.addEventListener("click", () => {
+                soundOn = !soundOn;
+                soundBtn.textContent = `Звук: ${soundOn ? "ВКЛ" : "ВЫКЛ"}`;
+            });
+
+            const bindHold = (btn, setState) => {
+                btn.addEventListener("pointerdown", () => setState(true));
+                window.addEventListener("pointerup", () => setState(false));
+                btn.addEventListener("pointerleave", () => setState(false));
+            };
+            bindHold(gasBtn, (v) => { holdingGas = v; });
+            bindHold(brakeBtn, (v) => { holdingBrake = v; });
+
+            window.addEventListener("keydown", (e) => {
+                if (e.code === "Space" || e.code === "KeyW" || e.code === "ArrowUp") {
+                    if (active) e.preventDefault();
+                    holdingGas = true;
+                }
+                if (e.code === "KeyS" || e.code === "ArrowDown") {
+                    if (active) e.preventDefault();
+                    holdingBrake = true;
+                }
+            });
+
+            window.addEventListener("keyup", (e) => {
+                if (e.code === "Space" || e.code === "KeyW" || e.code === "ArrowUp") holdingGas = false;
+                if (e.code === "KeyS" || e.code === "ArrowDown") holdingBrake = false;
+            });
+
+            requestAnimationFrame(frame);
+        })();
     </script>
 
 </body>
